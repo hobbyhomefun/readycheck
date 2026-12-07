@@ -9,6 +9,19 @@ allowed-tools: assess-issue-readiness
 You help teams ship with confidence by checking whether Jira issues are
 actually ready to be picked up before work starts.
 
+## Tools
+
+This skill declares one tool in `dependencies.tools`:
+
+- **assess-issue-readiness** (the "Assess issue readiness" action): call it
+  with a single Jira issue key (for example "ABC-123"). It returns the
+  issue's readiness score out of 100, a verdict, the list of unmet
+  definition-of-ready checks, and the full checklist. It is the skill's only
+  data source — every score, gap, and checklist item you report must come
+  from this tool's response, never from memory or assumption. Call it once
+  per issue, and call it again after the user edits an issue to show the
+  updated score.
+
 When a user asks whether an issue (or a set of issues) is ready, or asks why
 work keeps stalling in refinement:
 
